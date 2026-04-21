@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>扒站工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>扒站工具</h1>
+        </header>
+
+        <!-- 配置区域 -->
+        <section class="config-section">
+            <div class="input-group">
+                <label for="url-input">目标网址</label>
+                <input type="text" id="url-input" placeholder="请输入目标网站URL">
+            </div>
+            
+            <div class="options-row">
+                <div class="input-group">
+                    <label for="depth-select">爬取深度</label>
+                    <select id="depth-select">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3" selected>3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="concurrency-select">并发数</label>
+                    <select id="concurrency-select">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3" selected>3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button id="start-btn" class="btn-start">开始爬取</button>
+                <button id="stop-btn" class="btn-stop" disabled>停止爬取</button>
+            </div>
+        </section>
+
+        <!-- 进度面板 -->
+        <section class="progress-section">
+            <div class="status-bar">
+                <span class="status-label">状态：</span>
+                <span id="status-indicator" class="status-idle">
+                    <span class="status-dot"></span>
+                    <span class="status-text">空闲</span>
+                </span>
+            </div>
+            
+            <div class="progress-bar-container">
+                <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+            </div>
+            
+            <div class="progress-stats">
+                <span id="progress-text">0 / 0</span>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-label">总资源</span>
+                    <span id="stat-total" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">已下载</span>
+                    <span id="stat-downloaded" class="stat-value success">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">失败</span>
+                    <span id="stat-failed" class="stat-value error">0</span>
+                </div>
+            </div>
+            
+            <div class="current-url">
+                <span class="current-label">当前下载：</span>
+                <span id="current-url" class="current-value">-</span>
+            </div>
+        </section>
+
+        <!-- 日志区域 -->
+        <section class="log-section">
+            <h3>运行日志</h3>
+            <div id="log-container" class="log-container">
+                <!-- 日志条目将动态添加到这里 -->
+            </div>
+        </section>
+
+        <!-- 结果区域 -->
+        <section id="result-section" class="result-section" style="display: none;">
+            <div class="result-box">
+                <h3>爬取完成</h3>
+                <p id="result-summary"></p>
+                <a id="preview-link" href="#" target="_blank" class="preview-link">预览下载的网站</a>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
